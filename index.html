@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Question for My Love</title>
+    <title>For Hiru ❤️</title>
     <style>
         body {
             margin: 0;
@@ -46,19 +46,21 @@
         h1 {
             color: #d32f2f;
             font-size: 3rem;
-            margin-bottom: 40px;
+            margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
             padding: 0 20px;
+            z-index: 10;
         }
 
         .buttons {
             position: relative;
             display: flex;
+            flex-wrap: wrap;
             gap: 20px;
             align-items: center;
             justify-content: center;
-            height: 100px; /* Defined height for button movement area */
             width: 100%;
+            z-index: 10;
         }
 
         button {
@@ -67,7 +69,7 @@
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s ease;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
@@ -77,20 +79,30 @@
             font-weight: bold;
         }
         #yesBtn:hover {
-            transform: scale(1.1);
+            transform: scale(1.05);
             box-shadow: 0 6px 10px rgba(255, 64, 129, 0.4);
         }
 
         #noBtn {
             background-color: #e0e0e0;
             color: #555;
-            position: relative; /* Important for movement */
+        }
+
+        /* Image styling */
+        .gif-container {
+            margin-bottom: 20px;
+        }
+        .gif-container img {
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
         /* Success Message State */
         .hidden { display: none; }
         #success-message {
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 20;
         }
         #success-message h2 {
             color: #d32f2f;
@@ -112,21 +124,113 @@
     <div class="heart-bg" id="heartBg"></div>
 
     <div id="question-container">
-        <h1>Will you be my Valentine? 🌹</h1>
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2QyNzE1dG56YnJ4Z3B4c2Q4bW85eXJ4bnY4b2k1cGd4b3l4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
+        </div>
+
+        <h1>Hiru, will you be my Valentine? 🌹</h1>
+        
         <div class="buttons">
             <button id="yesBtn" onclick="acceptProposal()">YES</button>
-            <button id="noBtn" onmouseover="dodgeCursor()" ontouchstart="dodgeCursor()">NO</button>
+            <button id="noBtn" onclick="refuseProposal()">NO</button>
         </div>
     </div>
 
     <div id="success-message" class="hidden">
-        <h2>Yay! I love you! ❤️</h2>
-        <p>(I knew you'd say yes!)</p>
-        <div style="font-size: 50px; margin-top: 20px;">🥰 💍 💑</div>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cwc1OGNrH3h2NGw3c2Q0ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Happy Bear" style="max-width: 300px; border-radius: 15px; margin-bottom: 20px;">
+        <h2>I knew you'd say yes, Hiru! ❤️</h2>
+        <p>See you soon! 😘</p>
     </div>
 
     <script>
-        // Floating Hearts Logic
+        /* THE "NO" BUTTON LOGIC 
+           This list contains over 50 iterations of pleading messages.
+        */
+        const messages = [
+            "Are you sure?",
+            "Really sure??",
+            "Hiru, are you positive?",
+            "Pookie please...",
+            "Just think about it!",
+            "If you say no, I will be really sad...",
+            "I will be very sad...",
+            "I will be very very sad...",
+            "I will be very very very sad...",
+            "Ok fine, I will stop asking...",
+            "Just kidding, say yes please! ❤️",
+            "You can't do this to me!",
+            "I'm going to cry...",
+            "You're breaking my heart ;(",
+            "I'm gonna die alone...",
+            "Hiru, look at the other button!",
+            "See that big pink button? Click it!",
+            "Don't be so cold!",
+            "What about our future?",
+            "What about the cookies?",
+            "I'll give you a massage!",
+            "I'll do the dishes!",
+            "I'll buy you food!",
+            "PLEASE HIRU!",
+            "Pretty please?",
+            "With a cherry on top?",
+            "Think again...",
+            "Last chance!",
+            "Surely not?",
+            "You might regret this!",
+            "Give it another thought!",
+            "Are you absolutely certain?",
+            "This could be a mistake!",
+            "Have a heart!",
+            "Don't be so mean!",
+            "Change of heart?",
+            "Wouldn't you reconsider?",
+            "Is that your final answer?",
+            "You're breaking my heart ;(",
+            "Is it because I'm ugly?",
+            "Is it because I'm dumb?",
+            "Is it because I'm annoying?",
+            "I can change!",
+            "I promise!",
+            "Please don't do this!",
+            "I'm begging you!",
+            "I'm on my knees!",
+            "Okay, I'm running out of things to say...",
+            "But I still want you to say yes!",
+            "Please?",
+            "Please??",
+            "Please???",
+            "Hiru, I love you!",
+            "Just say Yes already!",
+            "Resistance is futile!",
+            "Click YES!"
+        ];
+
+        let messageIndex = 0;
+
+        function refuseProposal() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            
+            // 1. Change text on the No Button
+            noBtn.innerText = messages[messageIndex];
+            
+            // 2. Make the Yes Button Grow
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.2) + "px";
+            
+            // 3. Cycle through messages
+            messageIndex = (messageIndex + 1) % messages.length;
+        }
+
+        function acceptProposal() {
+            document.getElementById('question-container').style.display = 'none';
+            document.getElementById('success-message').classList.remove('hidden');
+            
+            // Optional: Launch confetti
+            startConfetti();
+        }
+
+        // Background Hearts
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart-icon');
@@ -138,23 +242,6 @@
             setTimeout(() => { heart.remove(); }, 10000);
         }
         setInterval(createHeart, 500);
-
-        // Interaction Logic
-        function acceptProposal() {
-            document.getElementById('question-container').style.display = 'none';
-            document.getElementById('success-message').classList.remove('hidden');
-        }
-
-        function dodgeCursor() {
-            const noBtn = document.getElementById('noBtn');
-            const x = Math.random() * (window.innerWidth - 200) - (window.innerWidth / 2 - 100);
-            const y = Math.random() * (window.innerHeight - 200) - (window.innerHeight / 2 - 100);
-            
-            // Apply translation instead of absolute positioning to keep it relative to the container initially
-            noBtn.style.position = "absolute";
-            noBtn.style.left = Math.random() * (window.innerWidth - 150) + 'px';
-            noBtn.style.top = Math.random() * (window.innerHeight - 150) + 'px';
-        }
     </script>
 </body>
 </html>
